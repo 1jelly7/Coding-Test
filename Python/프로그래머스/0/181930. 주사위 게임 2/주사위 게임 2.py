@@ -1,10 +1,14 @@
+from math import prod
+
+MAX_POWER_BY_DISTINCT = {3: 1, 2: 2, 1: 3}
+
+def _power_sum(dice, exponent):
+    return sum(die**exponent for die in dice)
+
 def solution(a, b, c):
-    result = a + b + c
+    dice = (a, b, c)
     
-    if a == b or a == c or b == c:
-        result *= a ** 2 + b ** 2 + c ** 2
+    distinct_count = len(set(dice))
+    highest_power = MAX_POWER_BY_DISTINCT[distinct_count]
     
-    if a == b == c:
-        result *= a ** 3 + b ** 3 + c ** 3
-    
-    return result
+    return prod(_power_sum(dice, k) for k in range(1, highest_power + 1))
