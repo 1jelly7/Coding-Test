@@ -1,18 +1,12 @@
-def solution(n):
-    composite_count = 0
-    
-    for value in range(1, n + 1):
-        temp = value
-        divisor_count = 1
+from math import isqrt
+
+def solution(limit):
+    is_composite = bytearray(limit + 1)
+    for number in range(2, isqrt(limit) + 1):
+        if is_composite[number]:
+            continue
         
-        while temp > 1:
-            for divisor in range(2, temp + 1):
-                if temp % divisor == 0:
-                    temp //= divisor
-                    divisor_count += 1
-                    break
-        
-        if divisor_count >= 3:
-            composite_count += 1
+        for multiple in range(number * number, limit + 1, number):
+            is_composite[multiple] = 1
     
-    return composite_count
+    return sum(is_composite)
