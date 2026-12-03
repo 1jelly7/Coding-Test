@@ -1,2 +1,11 @@
 def solution(board, k):
-    return sum(board[i][j] if i + j <= k else 0 for j in range(len(board[0])) for i in range(len(board)))
+    total = 0
+    
+    for row_index, row in enumerate(board):
+        last_col = k - row_index
+        if last_col < 0:
+            break
+        
+        total += sum(row[: last_col + 1])
+    
+    return total
