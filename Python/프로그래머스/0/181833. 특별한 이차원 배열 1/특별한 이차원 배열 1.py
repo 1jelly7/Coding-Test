@@ -1,2 +1,7 @@
 def solution(n):    
-    return [[1 if row == col else 0 for col in range(n)] for row in range(n)]
+    matrix = [[0] * n for _ in range(n)]
+    
+    for i in range(n):
+        matrix[i][i] = 1
+    
+    return matrix
