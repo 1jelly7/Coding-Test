@@ -1,16 +1,23 @@
+WITH EVAL AS (
+    SELECT EMP_NO,
+           CASE WHEN AVG(SCORE) >= 96 THEN 'S'
+                WHEN AVG(SCORE) >= 90 THEN 'A'
+                WHEN AVG(SCORE) >= 80 THEN 'B'
+                ELSE 'C'
+           END AS GRADE
+    FROM HR_GRADE
+    GROUP BY EMP_NO
+)
+
 SELECT E.EMP_NO,
        E.EMP_NAME,
-       CASE WHEN AVG(G.SCORE) >= 96 THEN 'S'
-            WHEN AVG(G.SCORE) >= 90 THEN 'A'
-            WHEN AVG(G.SCORE) >= 80 THEN 'B'
-            ELSE 'C'
-       END AS GRADE,
-       E.SAL * CASE WHEN AVG(G.SCORE) >= 96 THEN 0.20
-                    WHEN AVG(G.SCORE) >= 90 THEN 0.15
-                    WHEN AVG(G.SCORE) >= 80 THEN 0.10
+       V.GRADE,
+       E.SAL * CASE V.GRADE
+                    WHEN 'S' THEN 0.20
+                    WHEN 'A' THEN 0.15
+                    WHEN 'B' THEN 0.10
                     ELSE 0
                END AS BONUS
 FROM HR_EMPLOYEES E
-JOIN HR_GRADE G ON E.EMP_NO = G.EMP_NO
-GROUP BY E.EMP_NO, E.EMP_NAME
-ORDER BY E.EMP_NO
+JOIN EVAL V ON E.EMP_NO = V.EMP_NO
+ORDER BY E.EMP_NO;
