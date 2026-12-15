@@ -1,13 +1,22 @@
-SELECT CASE
-            WHEN SUM(S.CATEGORY = 'Front End') > 0
-             AND SUM(S.NAME = 'Python') > 0        THEN 'A'
-            WHEN SUM(S.NAME = 'C#') > 0            THEN 'B'
-            WHEN SUM(S.CATEGORY = 'Front End') > 0 THEN 'C'
-       END AS GRADE,
-       D.ID,
-       D.EMAIL
-FROM DEVELOPERS D
-JOIN SKILLCODES S ON (D.SKILL_CODE & S.CODE) > 0
-GROUP BY D.ID, D.EMAIL
-HAVING GRADE IS NOT NULL
-ORDER BY GRADE, D.ID;
+WITH MASK AS (
+    SELECT BIT_OR(CASE WHEN CATEGORY = 'Front End' THEN CODE END) AS FRONT,
+           BIT_OR(CASE WHEN NAME = 'Python'        THEN CODE END) AS PYTHON,
+           BIT_OR(CASE WHEN NAME = 'C#'            THEN CODE END) AS CSHARP
+    FROM SKILLCODES
+),
+GRADED AS (
+    SELECT D.ID,
+           D.EMAIL,
+           CASE
+                WHEN (D.SKILL_CODE & M.FRONT)  > 0
+                 AND (D.SKILL_CODE & M.PYTHON) > 0 THEN 'A'
+                WHEN (D.SKILL_CODE & M.CSHARP) > 0 THEN 'B'
+                WHEN (D.SKILL_CODE & M.FRONT)  > 0 THEN 'C'
+           END AS GRADE
+    FROM DEVELOPERS D
+    CROSS JOIN MASK M
+)
+SELECT GRADE, ID, EMAIL
+FROM GRADED
+WHERE GRADE IS NOT NULL
+ORDER BY GRADE, ID;
