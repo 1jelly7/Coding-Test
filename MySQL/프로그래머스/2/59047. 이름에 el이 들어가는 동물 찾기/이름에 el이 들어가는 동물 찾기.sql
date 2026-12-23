@@ -1,5 +1,5 @@
-SELECT animal_id, name
-FROM animal_ins
-WHERE animal_type = 'dog' AND
-      name LIKE '%el%'
-ORDER BY name, animal_id
+SELECT ANIMAL_ID, NAME
+FROM ANIMAL_INS
+WHERE ANIMAL_TYPE = 'Dog'
+  AND NAME LIKE '%el%'
+ORDER BY NAME, ANIMAL_ID;
