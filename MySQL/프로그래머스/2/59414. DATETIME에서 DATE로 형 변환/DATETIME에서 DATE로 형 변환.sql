@@ -1,5 +1,5 @@
-SELECT animal_id,
-       name,
-       DATE(datetime) AS date
-FROM animal_ins
-ORDER BY animal_id
+SELECT ANIMAL_ID,
+       NAME,
+       DATE_FORMAT(DATETIME, '%Y-%m-%d') AS 날짜
+FROM ANIMAL_INS
+ORDER BY ANIMAL_ID;
