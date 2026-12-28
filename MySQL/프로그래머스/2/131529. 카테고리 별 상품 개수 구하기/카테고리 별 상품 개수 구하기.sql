@@ -1,5 +1,5 @@
-SELECT LEFT(product_code, 2) AS category,
-       COUNT(*) AS products
-FROM product
-GROUP BY category
-ORDER BY category
+SELECT LEFT(PRODUCT_CODE, 2) AS CATEGORY,
+       COUNT(*) AS PRODUCTS
+FROM PRODUCT
+GROUP BY LEFT(PRODUCT_CODE, 2)
+ORDER BY PRODUCT_CODE;
