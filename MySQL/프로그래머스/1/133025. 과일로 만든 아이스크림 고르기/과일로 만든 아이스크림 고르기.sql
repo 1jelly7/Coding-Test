@@ -1,6 +1,7 @@
-SELECT f.flavor
-FROM first_half f
-JOIN icecream_info i USING(flavor)
-WHERE f.total_order > 3000 AND
-      i.ingredient_type = 'fruit_based'
-ORDER BY f.total_order DESC
+SELECT F.FLAVOR
+FROM FIRST_HALF F
+JOIN ICECREAM_INFO I
+  ON F.FLAVOR = I.FLAVOR
+WHERE F.TOTAL_ORDER > 3000
+  AND I.INGREDIENT_TYPE = 'fruit_based'
+ORDER BY F.TOTAL_ORDER DESC;
