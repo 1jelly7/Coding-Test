@@ -1,8 +1,14 @@
-SELECT b.category,
-       SUM(s.sales) AS total_sales
-FROM book b
-JOIN book_sales s USING(book_id)
-WHERE s.sales_date >= '2022-01-01' AND
-      s.sales_date < '2022-02-01'
-GROUP BY b.category
-ORDER BY b.category
+WITH MONTHLY_SALES AS (
+    SELECT BOOK_ID, SUM(SALES) AS SALES
+    FROM BOOK_SALES
+    WHERE SALES_DATE >= '2022-01-01'
+      AND SALES_DATE <  '2022-02-01'
+    GROUP BY BOOK_ID
+)
+SELECT B.CATEGORY,
+       SUM(M.SALES) AS TOTAL_SALES
+FROM BOOK B
+JOIN MONTHLY_SALES M
+  ON B.BOOK_ID = M.BOOK_ID
+GROUP BY B.CATEGORY
+ORDER BY B.CATEGORY;
