@@ -1,4 +1,3 @@
-SELECT ROUND(AVG(daily_fee), 0) AS average_fee
-FROM car_rental_company_car
-GROUP BY car_type
-HAVING car_type = 'SUV'
+SELECT ROUND(AVG(DAILY_FEE)) AS AVERAGE_FEE
+FROM CAR_RENTAL_COMPANY_CAR
+WHERE CAR_TYPE = 'SUV'
