@@ -1,5 +1,6 @@
-SELECT book_id, published_date
-FROM book
-WHERE YEAR(published_date) = '2021' AND
-      category = '인문'
-ORDER BY published_date
+SELECT BOOK_ID, PUBLISHED_DATE
+FROM BOOK
+WHERE PUBLISHED_DATE >= '2021-01-01'
+  AND PUBLISHED_DATE <  '2022-01-01'
+  AND CATEGORY = '인문'
+ORDER BY PUBLISHED_DATE;
