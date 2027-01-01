@@ -12,6 +12,6 @@
 
 ### 제출 일자
 
-2026년 12월 15일 18:14:37
+2027년 01월 01일 15:46:31
 
 > 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges
