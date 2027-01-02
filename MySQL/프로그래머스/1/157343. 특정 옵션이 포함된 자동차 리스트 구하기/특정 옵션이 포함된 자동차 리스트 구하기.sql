@@ -1,4 +1,4 @@
-SELECT car_id, car_type, daily_fee, options
-FROM car_rental_company_car
-WHERE options LIKE '%네비게이션%'
-ORDER BY car_id DESC
+SELECT CAR_ID, CAR_TYPE, DAILY_FEE, OPTIONS
+FROM CAR_RENTAL_COMPANY_CAR
+WHERE OPTIONS LIKE '%네비게이션%'
+ORDER BY CAR_ID DESC;
